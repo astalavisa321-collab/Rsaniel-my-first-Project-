@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/lib/projects";
+import FavoriteButton from "./favorite-button";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -38,6 +39,8 @@ export default async function ProjectPage({
       <p className="mt-2">
         {project.description}
       </p>
+
+      <FavoriteButton />
 
       <Link
         href="/projects"
