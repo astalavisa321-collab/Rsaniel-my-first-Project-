@@ -8,6 +8,11 @@ export default function Error({
   error: Error;
   reset: () => void;
 }) {
+  // Use retry as the button handler, mapped to Next.js reset.
+  const retry = () => {
+    reset();
+  };
+
   return (
     <main className="p-8">
       <h1 className="text-2xl font-bold">
@@ -19,7 +24,7 @@ export default function Error({
       </p>
 
       <button
-        onClick={reset}
+        onClick={retry}
         className="mt-4 rounded border px-4 py-2 underline"
       >
         Try Again
