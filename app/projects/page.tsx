@@ -1,6 +1,6 @@
 
-import Link from "next/link";
 import { projects } from "@/lib/projects";
+import SearchableProjects from "./searchable-projects";
 
 export default function Projects() {
   return (
@@ -14,24 +14,8 @@ export default function Projects() {
         and explored as an Information Technology student.
       </p>
 
-      <div className="mt-6 space-y-6">
-        {projects.map((project) => (
-          <div
-            key={project.slug}
-            className="border rounded-lg p-4"
-          >
-            <Link
-              href={`/projects/${project.slug}`}
-              className="text-xl font-semibold underline"
-            >
-              {project.name}
-            </Link>
-
-            <p className="mt-2 text-gray-600">
-              {project.description}
-            </p>
-          </div>
-        ))}
+      <div className="mt-6">
+        <SearchableProjects projects={projects} />
       </div>
     </main>
   );

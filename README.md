@@ -52,3 +52,18 @@ The loading.tsx file appears while the page is waiting for its content to load. 
 ### 3. Why must error.tsx start with "use client"?
 
 It must start with "use client" because error boundaries need client-side functionality. This allows users to interact with elements such as the Try Again button.
+
+
+## Performance Task - Searchable Projects Page
+
+### 1. Which of your files are Client Components, and why?
+
+My `searchable-projects.tsx` and `favorite-button.tsx` files are Client Components because they use React state and interactive user actions. The error boundary file also uses `"use client"` because Next.js error boundaries require client-side functionality.
+
+### 2. Why is your `/projects` page not a Client Component?
+
+The Projects page does not need browser-side state or event handling. It can retrieve the project data on the server and pass it to the interactive search component.
+
+### 3. How does the list get from the server page to the search box?
+
+The server page imports the projects array from `lib/projects.ts` and passes it to `SearchableProjects` through a prop named `projects`. The Client Component then filters the received data based on the search input.
